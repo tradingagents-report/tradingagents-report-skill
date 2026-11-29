@@ -28,4 +28,16 @@ codex mcp add tradingagents-report --url https://mcp.tradingagentsreport.com/mcp
 codex mcp login tradingagents-report
 ```
 
-涉及量化研究时，从当前环境的技能目录按名加载 `tradingview-quantitative`，再按交接流程选模式。两个连接可独立使用。遇到缺失工具、权限或数据时，明确影响了哪项结论，继续交付有依据的结果。账户操作只使用此服务的模拟账户。
+账户操作只使用此服务的模拟账户。生成或比较研究报告、查看模拟持仓和核对成交均可独立完成。
+
+## tradingview-quantitative
+
+本仓库提到的 TradingView 量化工作流由 hypier 独立维护的可选技能 [`tradingview-quantitative`](https://github.com/hypier/tradingview-skills/blob/main/tradingview-quantitative/SKILL.md) 提供。分析在编程助手中完成，无需打开 TradingView 官网。
+
+筛股、同行估值或组合风险分析需要这个技能时，先在当前环境中按名查找。若尚未安装，向用户展示以下命令，引导其在项目根目录运行。
+
+```sh
+npx skills add hypier/tradingview-skills/tradingview-quantitative
+```
+
+已安装时，读取该技能的 `SKILL.md`，按[量化研究交接流程](references/tradingview-handoff.md)选择模式。若缺少所需的数据连接，引导用户按[发布者的配置指南](https://www.tradingviewapi.com/skills/#installation)连接行情数据源。说明数据缺口对当前结论的影响，继续完成有依据的部分。
